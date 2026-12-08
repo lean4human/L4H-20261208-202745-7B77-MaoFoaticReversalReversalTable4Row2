@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-202745-7B77-MaoFoaticReversalReversalTable4Row2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 1$ and let $\\pi$ be any permutation of $\\{1,\\ldots,N\\}$. Write $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, where the bracket is the integer 1 when the condition holds and 0 otherwise. For the Foatic reversal–reversal action $\\tau=R\\circ F^{-1}\\circ R\\circ F$, set $f(\\pi)=-\\operatorname{fix}_N(\\pi)$. Does the following pointwise identity hold for every such $N$ and $\\pi$?\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).\n$$",
+          "title": "Mao’s Foatic Homomesy conjecture, Table 4 row 2 (reversal–reversal)",
+          "value": "The identity gives the precise stepwise change of the proposed function. Its sum on each orbit is zero, so the first and last labels are fixed equally often on that orbit."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 1$，$\\pi$ 为 $\\{1,\\ldots,N\\}$ 上的任意排列。记 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$，其中条件成立时括号取整数 1，否则取 0。对于 Foatic 的反转–反转作用 $\\tau=R\\circ F^{-1}\\circ R\\circ F$，令 $f(\\pi)=-\\operatorname{fix}_N(\\pi)$。对所有这样的 $N$ 和 $\\pi$，下列逐点等式是否成立？\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).\n$$",
+          "title": "Mao《Foatic Homomesy》表 4 第 2 行猜想（反转–反转）",
+          "value": "该等式刻画了指定函数在每一步作用下的变化。沿任意轨道求和得到零，因此首尾标签在该轨道上成为不动点的次数相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "§7, Table 4, row 2 and caption, p. 36. Definitions 2.4 and 2.8–2.11, pp. 4–7. Lemma 4.1, Eq. (1), p. 8.",
+        "path": "README.md",
+        "prior_credit": "Peter Mao conjectured this telescoping function and reported exact checks at sizes 4, 5, 6 and 7 in the Table 4 caption. The TrureTuring team proved the pointwise identity at every positive size in MaoFoatic.table4_row2 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+        "revision": "e157bc7461acb1c48c0979990b3b56274c1397da",
+        "sha256": "d461e81ece0335a746f3680f9e1dda3459ff0f40ec8f6d55444f66d5fa076bc5"
+      },
+      "state": "preparing",
+      "target_digest": "1828e86e889948dabdc620a1bb1aed6d67062ff1f256aec373799f5788359b3e"
+    }
+  }
 }
