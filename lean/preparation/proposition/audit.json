@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the domain is Fin 1, with coincident endpoints.",
+      "clause": "positive-size-and-permutations",
+      "conclusion": "The identity is universally quantified over that domain.",
+      "definitions": "Fin (n + 1) is the ordered label set via i ↦ i.val + 1.",
+      "dependencies": "Mathlib Fin and Equiv.Perm supply the ordered label set and permutations.",
+      "hypotheses": "The two endpoint labels require N ≥ 1. There are no conditions on the permutation.",
+      "nonvacuity": "The identity permutation exists at every size.",
+      "quantifiers": "All permutations at each positive paper size N, with Lean n ranging over all naturals.",
+      "scope_and_credit": "The ambient symmetric group is used in Mao’s Definitions 2.2–2.4 and Table 4 row 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit singleton branch keeps fixed labels, including the only label at N = 1.",
+      "clause": "canonical-foata-word",
+      "conclusion": "Flattening the ordered cycles gives the Foata word.",
+      "definitions": "Filter picks one maximum per cycle. The sort orders them increasingly. Each nontrivial cycle is read by p.toList starting at that maximum and following p.",
+      "dependencies": "Mathlib SameCycle, toList and Finset.sort. The proof adapter identifies the resulting list with the fixed upstream foataForward.",
+      "hypotheses": "A permutation of Fin (n + 1) has disjoint cycles with unique maxima.",
+      "nonvacuity": "Cycles partition the labels and give a word of length N with every label exactly once.",
+      "quantifiers": "The construction applies to each input permutation.",
+      "scope_and_credit": "Mao’s Definitions 2.4 and 2.9 specify canonical cycles and the forward Foata map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-letter word has a single cut and recovers the singleton permutation.",
+      "clause": "foata-inverse",
+      "conclusion": "The inverse used on this word agrees with the record-cut inverse.",
+      "definitions": "The starts of the canonical cycles are precisely the left-to-right maxima. Cutting there reconstructs those cycles and characterizes the unique preimage.",
+      "dependencies": "The independently compiled adapter proves injectivity and identifies the preimage via foataForward_foataInverse at the pinned upstream revision.",
+      "hypotheses": "Reversal preserves the property of containing each label exactly once.",
+      "nonvacuity": "Every permuted word arises by canonical encoding of the record-cut cycles, so the application of invFun has a unique preimage.",
+      "quantifiers": "The inverse is used after reversing the canonical word for each p.",
+      "scope_and_credit": "Mao’s Definition 2.9 describes the inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The position reversal on Fin 1 is the identity.",
+      "clause": "position-reversal-and-order",
+      "conclusion": "The composite is R ∘ F⁻¹ ∘ R ∘ F with R acting twice on positions.",
+      "definitions": "List.reverse reverses the inner word’s positions. Equiv.trans with Fin.revPerm first maps position i to its reversed position before evaluating the inverse Foata output.",
+      "dependencies": "Mathlib List.reverse and Fin.revPerm implement the two position reversals.",
+      "hypotheses": "Each operation preserves the same positive size.",
+      "nonvacuity": "Both operations on one-line words preserve distinct labels and the composition maps S_N to itself.",
+      "quantifiers": "The four operations act successively on each input permutation.",
+      "scope_and_credit": "Mao’s Definitions 2.10–2.11 specify reversal and the A–B action order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the two indicators both equal one.",
+      "clause": "endpoint-indicators",
+      "conclusion": "The left-hand statistic is the first indicator minus the last indicator.",
+      "definitions": "Lean 0 and Fin.last n correspond to paper labels 1 and N. The values 0 and 1 are integers.",
+      "dependencies": "The frozen fix definition returns ℤ, so subtraction and negation are signed.",
+      "hypotheses": "An endpoint is fixed exactly when the permutation maps that label to itself.",
+      "nonvacuity": "Both endpoint tests are defined for every permutation in the target.",
+      "quantifiers": "The indicator is defined at each index and used at both endpoints.",
+      "scope_and_credit": "Mao’s Definition 2.8 gives the fixed-point indicator and Table 4 specifies its endpoint difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides are zero at N = 1, where the action fixes the unique permutation.",
+      "clause": "signed-telescoping-identity",
+      "conclusion": "The signed difference is f(π) − f(τ(π)), in the order of Lemma 4.1, Equation (1).",
+      "definitions": "Table 4 row 2 chooses f = −fix_N and c = 0. The right side substitutes this same f before and after the R–R step.",
+      "dependencies": "The independent Lean build proved wishpool_solution against the frozen target by using MaoFoatic.table4_row2 from the pinned TrureTuring source.",
+      "hypotheses": "There are no orbit-size or numerical-check hypotheses.",
+      "nonvacuity": "All permutations are in scope, including permutations with unequal endpoint indicators.",
+      "quantifiers": "A pointwise equality for every positive size and every permutation.",
+      "scope_and_credit": "Peter Mao proposed this particular function in Table 4 row 2. The caption records checks at N = 4, 5, 6, 7. TrureTuring supplied the later all-size formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df5045539464e29aa34a04c7085b45e32c07904e32e322d7b54e7577e1cb3376",
+  "repository": "lean4human/L4H-20261208-202745-7B77-MaoFoaticReversalReversalTable4Row2",
+  "reviewer_operation": "site-review-bo2F-KJzrAbmgujYL-bBGsZiYn3oRx8O7nFa7R6ZXmc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and exact registered Lean target cover every component of arXiv:2610.40882v1, §7, Table 4 row 2 and caption, p. 36. The preceding paragraph proposes specific functions. Definitions 2.4 and 2.8–2.11 determine the models and action, and Lemma 4.1 Equation (1) determines subtraction order and the role of the zero mesicity constant. The title page and arXiv submission history identify Peter Mao. The paper reports exact checks at four sizes. The fixed TrureTuring declaration supplies the later complete proof and is credited separately in the publication.",
+  "source_digest": "d461e81ece0335a746f3680f9e1dda3459ff0f40ec8f6d55444f66d5fa076bc5",
+  "target_id": "proposition"
+}

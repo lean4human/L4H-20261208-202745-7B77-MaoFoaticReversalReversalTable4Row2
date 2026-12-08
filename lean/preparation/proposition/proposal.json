@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ and let $\\pi$ be any permutation of $\\{1,\\ldots,N\\}$.",
+      "id": "positive-size-and-permutations",
+      "lean_fragment": "∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To obtain the Foata word $F(\\pi)$, include singleton cycles, start each cycle at its largest label and follow the permutation, then concatenate the cycles in increasing order of their largest labels.",
+      "id": "canonical-foata-word",
+      "lean_fragment": "let maxima := (Finset.univ.filter fun x => ∀ y, p.SameCycle x y → y ≤ x).sort (· ≤ ·)\n  maxima.flatMap fun x => if p x = x then [x] else p.toList x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The inverse $F^{-1}$ cuts a word before each left-to-right maximum and reads each block as a cycle.",
+      "id": "foata-inverse",
+      "lean_fragment": "Function.invFun foataWord (foataWord p).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reversal $R$ reverses positions in a one-line permutation, so $(R\\pi)(i)=\\pi(N+1-i)$. Apply $F$, $R$, $F^{-1}$ and $R$ in that order.",
+      "id": "position-reversal-and-order",
+      "lean_fragment": "Fin.revPerm.trans (Function.invFun foataWord (foataWord p).reverse)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, where the bracket is the integer 1 when the condition holds and 0 otherwise.",
+      "id": "endpoint-indicators",
+      "lean_fragment": "if p i = i then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).",
+      "id": "signed-telescoping-identity",
+      "lean_fragment": "MaoTable4Row2.fix p 0 - MaoTable4Row2.fix p (Fin.last n) =\n      -MaoTable4Row2.fix p (Fin.last n) -\n        (-MaoTable4Row2.fix (MaoTable4Row2.reversalReversal p) (Fin.last n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e157bc7461acb1c48c0979990b3b56274c1397da",
+  "reading": {
+    "en": {
+      "contribution": "The target captures row 2 for all positive sizes and all permutations, with the two position reversals and the function f(π) = −fix_N(π).",
+      "credit": "Peter Mao posed the row 2 identity in Foatic Homomesy, arXiv:2610.40882v1 (2026), §7, p. 36. The caption reports exact checks at sizes 4, 5, 6 and 7. TrureTuring supplied the later complete formal proof in MaoFoatic.table4_row2 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+      "motivation": "Mao’s Table 4 proposes explicit telescoping functions for specified statistics and Foatic actions. For reversal–reversal, a pointwise identity makes the difference of the endpoint fixed-point indicators sum to zero along every orbit.",
+      "statement": "Let $N\\ge 1$ and let $\\pi$ be any permutation of $\\{1,\\ldots,N\\}$. Write $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, where the bracket is the integer 1 when the condition holds and 0 otherwise. For the Foatic reversal–reversal action $\\tau=R\\circ F^{-1}\\circ R\\circ F$, set $f(\\pi)=-\\operatorname{fix}_N(\\pi)$. Does the following pointwise identity hold for every such $N$ and $\\pi$?\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).\n$$",
+      "title": "Mao’s Foatic Homomesy conjecture, Table 4 row 2 (reversal–reversal)"
+    },
+    "zh": {
+      "contribution": "目标刻画表 4 第 2 行的逐点等式，覆盖所有正整数大小及其全部排列，两个反转均作用于位置，指定函数为末位不动点指标的相反数。",
+      "credit": "Peter Mao 在《Foatic Homomesy》arXiv:2610.40882v1（2026 年）第 7 节第 36 页提出此式，表注记载大小 4、5、6、7 的精确检验。TrureTuring 后续给出完整形式化证明，声明为固定提交 0f32282effa807a75103fd2a4049cebab2bf2f71 中的 MaoFoatic.table4_row2。",
+      "motivation": "Mao 在表 4 中为特定排列统计量和 Foatic 作用提出了具体的伸缩函数。对反转–反转作用，逐点等式使首尾不动点指标之差在每条轨道上的总和为零。",
+      "statement": "设 $N\\ge 1$，$\\pi$ 为 $\\{1,\\ldots,N\\}$ 上的任意排列。记 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$，其中条件成立时括号取整数 1，否则取 0。对于 Foatic 的反转–反转作用 $\\tau=R\\circ F^{-1}\\circ R\\circ F$，令 $f(\\pi)=-\\operatorname{fix}_N(\\pi)$。对所有这样的 $N$ 和 $\\pi$，下列逐点等式是否成立？\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)=f(\\pi)-f(\\tau(\\pi)).\n$$",
+      "title": "Mao《Foatic Homomesy》表 4 第 2 行猜想（反转–反转）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-202745-7B77-MaoFoaticReversalReversalTable4Row2",
+  "review_scope": {
+    "boundary_cases": "Fin 1 represents N = 1. The unique permutation fixes the single endpoint and its reversal–reversal image equals itself. Both differences vanish.",
+    "correspondence": {
+      "conclusion": "For τ = R ∘ F⁻¹ ∘ R ∘ F and f = −fix_N, fix₁(π) − fix_N(π) equals f(π) − f(τ(π)).",
+      "correspondence": "The exact target uses label shift i ↦ i.val + 1, the canonical Foata word, its unique inverse preimage on reversed words, and precomposition by position reversal. The endpoint indicators and both signed differences are over ℤ.",
+      "definitions": "Definitions 2.4 and 2.8–2.11 give canonical cycles, the indicators, the Foata map and inverse, one-line reversal, and the order of Foatic composition.",
+      "hypotheses": "N is any positive integer and π any permutation of [N]. No finite verification bound is part of the conjecture.",
+      "reviewer": "site-review-bo2F-KJzrAbmgujYL-bBGsZiYn3oRx8O7nFa7R6ZXmc",
+      "scope": "The stated target covers the full pointwise conjecture for the specified row and its singleton boundary. The Table 4 caption reports four checked sizes.",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 2 and caption, printed and PDF p. 36. Lemma 4.1 Equation (1) gives the pointwise sign convention."
+    },
+    "dependencies": "Target.lean imports Mathlib Fin.Rev, Finset.Sort and Perm.Cycle.Concrete. The separate proof adapter instantiates the pinned TrureTuring theorem after proving equality of the two actions.",
+    "domains": "Finite linearly ordered labels 1 through N with N ≥ 1, all bijections of those labels, and integer indicators.",
+    "nonvacuity": "Every positive size has an identity permutation, and each input yields a unique inverse Foata image of its reversed canonical word.",
+    "preparer": "site-publication-e157bc7461acb1c48c0979990b3b56274c1397da",
+    "reviewer": "site-review-bo2F-KJzrAbmgujYL-bBGsZiYn3oRx8O7nFa7R6ZXmc",
+    "source_sha256": "d461e81ece0335a746f3680f9e1dda3459ff0f40ec8f6d55444f66d5fa076bc5",
+    "target_digest": "1828e86e889948dabdc620a1bb1aed6d67062ff1f256aec373799f5788359b3e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "§7, Table 4, row 2 and caption, p. 36. Definitions 2.4 and 2.8–2.11, pp. 4–7. Lemma 4.1, Eq. (1), p. 8.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao conjectured this telescoping function and reported exact checks at sizes 4, 5, 6 and 7 in the Table 4 caption. The TrureTuring team proved the pointwise identity at every positive size in MaoFoatic.table4_row2 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+    "revision": "e157bc7461acb1c48c0979990b3b56274c1397da",
+    "sha256": "d461e81ece0335a746f3680f9e1dda3459ff0f40ec8f6d55444f66d5fa076bc5"
+  },
+  "source_digest": "d461e81ece0335a746f3680f9e1dda3459ff0f40ec8f6d55444f66d5fa076bc5",
+  "sources": {
+    "README.md": {
+      "sha256": "d461e81ece0335a746f3680f9e1dda3459ff0f40ec8f6d55444f66d5fa076bc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Rev\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.GroupTheory.Perm.Cycle.Concrete\n\n/-- Start each cycle at its largest label, order the cycles by increasing\nlargest labels, and concatenate them, including singleton cycles. -/\ndef MaoTable4Row2.foataWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) : List (Fin (n + 1)) :=\n  let maxima := (Finset.univ.filter fun x => ∀ y, p.SameCycle x y → y ≤ x).sort (· ≤ ·)\n  maxima.flatMap fun x => if p x = x then [x] else p.toList x\n\n/-- Reverse the Foata word, take its inverse Foata image, and reverse the\npositions of the resulting permutation. The reversed word has a unique\ninverse image because Foata's map is a bijection onto permutation words. -/\nnoncomputable def MaoTable4Row2.reversalReversal {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  Fin.revPerm.trans (Function.invFun foataWord (foataWord p).reverse)\n\n/-- Integer indicator that position `i` is fixed. -/\ndef MaoTable4Row2.fix {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (i : Fin (n + 1)) : ℤ :=\n  if p i = i then 1 else 0\n\n/-- Peter Mao, Foatic Homomesy, Table 4 row 2. Paper size is N = n + 1,\nwith endpoint labels 1 and N represented by 0 and Fin.last n. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),\n    MaoTable4Row2.fix p 0 - MaoTable4Row2.fix p (Fin.last n) =\n      -MaoTable4Row2.fix p (Fin.last n) -\n        (-MaoTable4Row2.fix (MaoTable4Row2.reversalReversal p) (Fin.last n))\n",
+    "state": "preparing",
+    "target_digest": "1828e86e889948dabdc620a1bb1aed6d67062ff1f256aec373799f5788359b3e"
+  },
+  "target_id": "proposition"
+}
