@@ -24,6 +24,30 @@
           "value": "该等式刻画了指定函数在每一步作用下的变化。沿任意轨道求和得到零，因此首尾标签在该轨道上成为不动点的次数相同。"
         }
       },
+      "review": {
+        "boundary_cases": "Fin 1 represents N = 1. The unique permutation fixes the single endpoint and its reversal–reversal image equals itself. Both differences vanish.",
+        "correspondence": {
+          "conclusion": "For τ = R ∘ F⁻¹ ∘ R ∘ F and f = −fix_N, fix₁(π) − fix_N(π) equals f(π) − f(τ(π)).",
+          "correspondence": "The exact target uses label shift i ↦ i.val + 1, the canonical Foata word, its unique inverse preimage on reversed words, and precomposition by position reversal. The endpoint indicators and both signed differences are over ℤ.",
+          "definitions": "Definitions 2.4 and 2.8–2.11 give canonical cycles, the indicators, the Foata map and inverse, one-line reversal, and the order of Foatic composition.",
+          "hypotheses": "N is any positive integer and π any permutation of [N]. No finite verification bound is part of the conjecture.",
+          "reviewer": "site-review-bo2F-KJzrAbmgujYL-bBGsZiYn3oRx8O7nFa7R6ZXmc",
+          "scope": "The stated target covers the full pointwise conjecture for the specified row and its singleton boundary. The Table 4 caption reports four checked sizes.",
+          "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 2 and caption, printed and PDF p. 36. Lemma 4.1 Equation (1) gives the pointwise sign convention."
+        },
+        "dependencies": "Target.lean imports Mathlib Fin.Rev, Finset.Sort and Perm.Cycle.Concrete. The separate proof adapter instantiates the pinned TrureTuring theorem after proving equality of the two actions.",
+        "domains": "Finite linearly ordered labels 1 through N with N ≥ 1, all bijections of those labels, and integer indicators.",
+        "evidence": {
+          "audit_sha256": "ad5f671e188fbbb0d1d1e35a4c160b605280c45495dd9f20411519c2d26dc374",
+          "owner_pull_request": 1,
+          "proposal_sha256": "df5045539464e29aa34a04c7085b45e32c07904e32e322d7b54e7577e1cb3376"
+        },
+        "nonvacuity": "Every positive size has an identity permutation, and each input yields a unique inverse Foata image of its reversed canonical word.",
+        "preparer": "site-publication-e157bc7461acb1c48c0979990b3b56274c1397da",
+        "reviewer": "site-review-bo2F-KJzrAbmgujYL-bBGsZiYn3oRx8O7nFa7R6ZXmc",
+        "source_sha256": "d461e81ece0335a746f3680f9e1dda3459ff0f40ec8f6d55444f66d5fa076bc5",
+        "target_digest": "1828e86e889948dabdc620a1bb1aed6d67062ff1f256aec373799f5788359b3e"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "e157bc7461acb1c48c0979990b3b56274c1397da",
         "sha256": "d461e81ece0335a746f3680f9e1dda3459ff0f40ec8f6d55444f66d5fa076bc5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1828e86e889948dabdc620a1bb1aed6d67062ff1f256aec373799f5788359b3e"
     }
   }
